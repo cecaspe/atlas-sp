@@ -1,0 +1,89 @@
+{
+  "_fuente": "Tesauro curado de servicios de consultoría al sector público. Términos agrupados por familia; los CPV son prefijos de la lista oficial CPV 2008.",
+  "plantillas": [
+    {
+      "id": "sostenibilidad",
+      "nombre": "Consultoría en sostenibilidad y ESG",
+      "nucleo": ["sostenibilidad", "sostenible", "medioambiental", "ambiental", "medio ambiente", "ESG", "huella de carbono", "cambio climático", "descarbonización", "economía circular", "transición ecológica", "agenda 2030", "ODS", "desarrollo sostenible", "biodiversidad", "impacto ambiental", "evaluación ambiental", "adaptación al cambio climático", "responsabilidad social", "RSC", "gobernanza", "neutralidad climática", "compra pública verde", "calidad ambiental"],
+      "relacionados": ["eficiencia energética", "residuos", "auditoría energética", "energías renovables", "huella hídrica", "movilidad sostenible", "infraestructura verde", "renaturalización", "educación ambiental", "sensibilización ambiental", "social"],
+      "cpv": ["90713", "90711", "90712", "90714", "90715", "79419", "71313", "90720", "79411"]
+    },
+    {
+      "id": "asistencia",
+      "nombre": "Asistencia técnica a la gestión pública",
+      "nucleo": ["asistencia técnica", "gerencia", "oficina técnica", "apoyo técnico", "apoyo a la gestión", "oficina de proyectos", "PMO", "dirección de proyecto", "coordinación técnica", "secretaría técnica", "asesoramiento técnico", "consultoría", "asistencia sector público", "gestión administrativa", "soporte técnico", "oficina de gestión", "unidad de gestión", "apoyo administrativo"],
+      "relacionados": ["seguimiento", "control", "justificación", "tramitación", "elaboración de pliegos", "gestión de expedientes", "supervisión", "planificación"],
+      "cpv": ["79400", "79410", "79411", "79421", "71356", "72224", "75112", "79991"]
+    },
+    {
+      "id": "fondos",
+      "nombre": "Gestión y justificación de fondos europeos",
+      "nucleo": ["fondos europeos", "FEDER", "FSE", "Next Generation", "NextGenerationEU", "PRTR", "MRR", "plan de recuperación", "fondos NGEU", "financiación europea", "programa operativo", "EDIL", "DUSI", "organismo intermedio", "justificación de fondos", "gestión de subvenciones", "verificación", "control de fondos", "FEADER", "Interreg", "Horizonte Europa"],
+      "relacionados": ["auditoría", "justificación", "captación de fondos", "subvenciones", "anti fraude", "plan antifraude", "seguimiento", "indicadores"],
+      "cpv": ["79411", "79412", "79212", "75112", "79419", "79421"]
+    },
+    {
+      "id": "digital",
+      "nombre": "Transformación digital de la administración",
+      "nucleo": ["transformación digital", "digitalización", "administración electrónica", "sede electrónica", "gestor de expedientes", "tramitación electrónica", "inteligencia artificial", "datos abiertos", "analítica de datos", "ciberseguridad", "esquema nacional de seguridad", "ENS", "cloud", "nube", "plataforma digital", "smart city", "ciudad inteligente", "interoperabilidad", "gobierno abierto"],
+      "relacionados": ["software", "aplicación", "portal", "licencias", "desarrollo", "implantación", "big data", "protección de datos", "delegado de protección de datos"],
+      "cpv": ["72000", "72200", "72222", "72224", "72300", "72310", "72316", "48000"]
+    },
+    {
+      "id": "estrategia",
+      "nombre": "Planificación estratégica y evaluación de políticas",
+      "nucleo": ["plan estratégico", "planificación estratégica", "estrategia", "plan director", "plan de acción", "diagnóstico", "evaluación de políticas", "evaluación", "indicadores", "cuadro de mando", "agenda urbana", "plan de mandato", "estudio de viabilidad", "plan de desarrollo", "prospectiva"],
+      "relacionados": ["participación ciudadana", "observatorio", "estudio", "informe", "análisis", "benchmarking", "plan de gobierno"],
+      "cpv": ["79411", "79419", "79311", "79314", "73200", "71410"]
+    },
+    {
+      "id": "formacion",
+      "nombre": "Formación y capacitación",
+      "nucleo": ["formación", "capacitación", "cursos", "talleres", "jornadas", "plan de formación", "formación profesional", "competencias digitales", "itinerarios formativos", "acciones formativas", "certificados de profesionalidad", "mentoría", "e-learning", "teleformación"],
+      "relacionados": ["empleo", "inserción laboral", "orientación laboral", "emprendimiento", "alfabetización digital"],
+      "cpv": ["80500", "80510", "80530", "80400", "80420", "80570"]
+    },
+    {
+      "id": "comunicacion",
+      "nombre": "Comunicación, participación y sensibilización",
+      "nucleo": ["comunicación", "difusión", "campaña", "publicidad", "plan de comunicación", "participación ciudadana", "proceso participativo", "sensibilización", "divulgación", "eventos", "marketing", "redes sociales", "imagen corporativa", "publicaciones"],
+      "relacionados": ["web", "contenidos", "audiovisual", "jornada", "congreso", "promoción"],
+      "cpv": ["79340", "79341", "79342", "79416", "79952", "79950", "92200"]
+    },
+    {
+      "id": "igualdad",
+      "nombre": "Igualdad, inclusión y políticas sociales",
+      "nucleo": ["igualdad", "plan de igualdad", "igualdad de oportunidades", "perspectiva de género", "violencia de género", "inclusión social", "diversidad", "conciliación", "servicios sociales", "dependencia", "infancia", "juventud", "mayores", "discapacidad", "accesibilidad universal", "reto demográfico", "despoblación"],
+      "relacionados": ["mujeres", "atención", "intervención social", "mediación", "voluntariado", "pobreza"],
+      "cpv": ["85300", "85310", "85320", "79419", "80500", "98133"]
+    },
+    {
+      "id": "desarrollo",
+      "nombre": "Desarrollo local, turismo y promoción económica",
+      "nucleo": ["desarrollo local", "desarrollo económico", "promoción económica", "turismo", "destino turístico", "sostenibilidad turística", "plan de sostenibilidad turística", "DTI", "destino turístico inteligente", "emprendimiento", "comercio local", "dinamización", "competitividad", "atracción de inversiones", "desarrollo rural", "LEADER"],
+      "relacionados": ["promoción", "marca", "producto turístico", "ferias", "pymes", "polígono", "industria"],
+      "cpv": ["79342", "79411", "79413", "63510", "79956", "92332"]
+    },
+    {
+      "id": "movilidad",
+      "nombre": "Movilidad, urbanismo y regeneración urbana",
+      "nucleo": ["movilidad sostenible", "plan de movilidad", "PMUS", "zona de bajas emisiones", "ZBE", "movilidad urbana", "urbanismo", "planeamiento", "regeneración urbana", "rehabilitación", "agenda urbana", "accesibilidad", "entornos escolares", "carril bici", "transporte público"],
+      "relacionados": ["peatonalización", "vivienda", "espacio público", "estudio de tráfico", "aparcamiento"],
+      "cpv": ["71410", "71400", "71311", "71335", "79311", "90742"]
+    },
+    {
+      "id": "energia",
+      "nombre": "Energía y eficiencia energética",
+      "nucleo": ["eficiencia energética", "auditoría energética", "energías renovables", "autoconsumo", "comunidades energéticas", "fotovoltaica", "ahorro energético", "gestión energética", "certificación energética", "transición energética", "hidrógeno", "alumbrado eficiente", "rehabilitación energética"],
+      "relacionados": ["climatización", "alumbrado", "renovables", "biomasa", "puntos de recarga", "vehículo eléctrico"],
+      "cpv": ["71314", "71321", "09330", "45261", "65300", "71313"]
+    },
+    {
+      "id": "agua",
+      "nombre": "Agua, residuos y servicios ambientales",
+      "nucleo": ["ciclo del agua", "abastecimiento", "saneamiento", "depuración", "gestión de residuos", "recogida selectiva", "economía circular", "residuos", "plan de residuos", "calidad del agua", "sequía", "inundaciones"],
+      "relacionados": ["limpieza viaria", "punto limpio", "compostaje", "reutilización"],
+      "cpv": ["90500", "90510", "90400", "65100", "90700", "71800"]
+    }
+  ]
+}

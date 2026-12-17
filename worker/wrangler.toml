@@ -1,0 +1,4 @@
+name = "atlas-sp-proxy"
+main = "proxy.js"
+compatibility_date = "2026-11-01"
+# Plan gratuito de Cloudflare Workers: 100.000 peticiones/día, sin tarjeta.

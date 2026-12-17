@@ -1,0 +1,54 @@
+name: Datos diarios y despliegue
+
+on:
+  schedule:
+    - cron: '30 5 * * *'   # cada día a las 06:30/07:30 (hora peninsular)
+  workflow_dispatch:
+    inputs:
+      meses:
+        description: 'Meses de PLACSP a (re)descargar'
+        default: '2'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: { group: pages, cancel-in-progress: false }
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - name: Caché de descargas (PLACSP histórico, BDNS)
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/raw
+            data/work
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - run: pip install requests pandas openpyxl pyarrow lxml numpy
+      - name: Ingesta
+        run: |
+          cd ingest
+          python all.py --meses=${{ github.event.inputs.meses || '1' }}
+      - run: npm ci && npm run build
+        env:
+          VITE_API_BASE: ${{ vars.ATLAS_API_BASE }}
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+
+  desplegar:
+    needs: datos
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ATLAS SP · Inteligencia del sector público</title>
+  <meta name="description" content="Mapa del sector público español: organismos y dependencias, licitaciones, subvenciones y fondos europeos con datos oficiales." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231b4f9c'/><path d='M8 23h16M10 21V13M16 21V13M22 21V13M7 12l9-5 9 5z' stroke='%23fff' stroke-width='2' fill='none' stroke-linejoin='round'/></svg>" />
+</head>
+<body class="v-mapa">
+  <header id="top">
+    <a class="brand" href="#" id="home">
+      <span class="logo"><svg viewBox="0 0 32 32"><path d="M7 25h18M9.5 22.5v-9M16 22.5v-9M22.5 22.5v-9M6 12l10-6 10 6z" /></svg></span>
+      <span class="bt"><b>ATLAS<i>·</i>SP</b><small>Inteligencia del sector público</small></span>
+    </a>
+    <nav id="nav">
+      <button data-view="mapa" class="on" title="Universo 3D de las administraciones y fichas de organismos">Mapa institucional</button>
+      <span class="nsep"></span>
+      <button data-view="lic" title="Buscador de la Plataforma de Contratación y TED">Licitaciones</button>
+      <button data-view="sub" title="Base Nacional de Subvenciones en directo">Subvenciones</button>
+      <button data-view="fondos" title="Guía, convocatorias de la UE y flujos del dinero europeo">Fondos europeos</button>
+      <span class="nsep"></span>
+      <button data-view="mercado" title="Panorama, cuadro de mando y análisis de mercados">Mercado</button>
+      <button data-view="competencia" title="Empresas adjudicatarias: quién gana, bajas, clientes y competidores">Competencia</button>
+      <span class="nsep"></span>
+      <button data-view="campos" title="Crea y edita tus campos semánticos: servicios y familias de keywords">Campos semánticos</button>
+      <button data-view="espacio" title="Seguimiento de licitaciones, subvenciones y mercados, clientes y CRM">Mi espacio <i id="nespacio" title="Novedades en lo que sigues"></i></button>
+    </nav>
+    <div id="omni">
+      <div class="ibox">
+        <svg viewBox="0 0 24 24" width="17" height="17"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" autocomplete="off" spellcheck="false" placeholder="Organismo, sigla, NIF, licitación, subvención, fondo o CPV…" />
+        <kbd>/</kbd>
+      </div>
+      <div class="drop"><div class="tabs"></div><div class="results"></div></div>
+    </div>
+    <button id="btnRefrescar" class="hbtn" title="Actualizar: vuelve a cargar todo desde cero y te muestra lo nuevo desde tu última visita"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.6h-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="btnGuia" class="hbtn" title="Guía rápida (?)">?</button>
+  </header>
+
+  <main>
+    <!-- capa 3D compartida por «Mapa institucional» y «Fondos europeos» -->
+    <div id="stage"></div>
+    <div id="labels"></div>
+    <div id="flowtags"></div>
+    <!-- Mapa institucional: universo 3D + mapa de dependencias -->
+    <section id="v-mapa" class="view on">
+      <svg id="tree"></svg>
+      <svg id="temasvg"></svg>
+      <aside id="temaside" class="col"></aside>
+      <div id="treebar">
+        <button data-act="tree-fit" title="Encuadrar">Encuadrar</button>
+      </div>
+      <aside id="live" class="col"></aside>
+      <div id="legend"></div>
+    </section>
+
+    <section id="v-lic" class="view"><div id="explorer"></div></section>
+    <section id="v-sub" class="view"><div id="subv"></div></section>
+    <section id="v-fondos" class="view"><aside id="fondos" class="col"></aside></section>
+    <section id="v-territorio" class="view"><div id="map"></div></section>
+    <section id="v-intel" class="view"><div id="intel"></div></section>
+    <section id="v-campos" class="view">
+      <div class="subnav"><button data-sub="servicios" class="on">Mis servicios</button><button data-sub="familias">Familias de keywords</button></div>
+      <div class="subview" id="servicios" data-sub="servicios"></div>
+      <div class="subview" id="familias" data-sub="familias" hidden></div>
+    </section>
+    <section id="v-espacio" class="view">
+      <div class="subnav"><button data-sub="seg-lic" class="on">Seguimiento de licitaciones <i id="nseglic"></i></button><button data-sub="seg-sub">Seguimiento de subvenciones <i id="nsegsub"></i></button><button data-sub="seg-mer">Seguimiento de mercados <i id="nsegmer"></i></button><span class="snsep"></span><button data-sub="clientes">Clientes <i id="ncli"></i></button><button data-sub="crm">Mi CRM <i id="ncrm"></i></button></div>
+      <div class="subview" id="seglic" data-sub="seg-lic"></div>
+      <div class="subview" id="segsub" data-sub="seg-sub" hidden></div>
+      <div class="subview" id="segmer" data-sub="seg-mer" hidden></div>
+      <div class="subview" id="clientes" data-sub="clientes" hidden></div>
+      <div class="subview" id="crm" data-sub="crm" hidden></div>
+    </section>
+
+    <nav id="visor" aria-label="Forma de ver"></nav>
+    <aside id="panel"><button class="pclose" title="Cerrar">×</button><div class="pbody"></div></aside>
+  </main>
+
+  <footer id="status"></footer>
+  <div id="tooltip"></div>
+  <div id="loader"><div class="lg"><svg viewBox="0 0 32 32"><path d="M7 25h18M9.5 22.5v-9M16 22.5v-9M22.5 22.5v-9M6 12l10-6 10 6z" /></svg></div><div class="msg">Cargando el sector público…</div><div class="bar"><i></i></div></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/raw/
+data/work/
+public/data/
+*.part
+__pycache__/
+.wrangler/
